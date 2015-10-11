@@ -1,0 +1,49 @@
+[Dovecot](http://dovecot.org/) is an open source IMAP and POP3 email server for Linux/UNIX-like systems, written with security primarily in mind. This page explains how to configure Dovecot to authenticate users using Vexim database and serve them their e-mail.
+
+Note: **this manual is for Dovecot v.2**. If you are using Dovecot v.1, you should refer to [the other manual](#) instead.
+
+In fact, setting Dovecot up to work with Vexim is rather trivial. You have to change the following things in Dovecot configuration files. _If you are using Debian or Ubuntu, your Dovecot configuration resides in `/etc/dovecot/`._ The files are documented rather extensively, so we won't go through everything here.
+
+* The value of `first_valid_uid` must be low enough for virtual users to be able to log in. This setting is set in `conf.d/10-mail.conf` configuration file. Its value must be at least as low as the `uid` of your `vexim` user created during set up of Vexim. Same goes for `first_valid_gid`, although that defaults to `1`, so should not be a problem. Anyway, here's an example:
+
+    ```
+    first_valid_uid = 100
+    ```
+* `passdb sql` must be enabled (and `passdb pam` disabled if you only want Dovecot to only serve Vexim virtual users). To do that, open `conf.d/10-auth.conf` file, go to the very bottom of it, and adjust the includes as following:
+
+    ```
+    #!include auth-system.conf.ext
+    !include auth-sql.conf.ext
+    ```
+    Then open `conf.d/auth-sql.conf.ext` and make sure that its `passdb` block is uncommented. It should look somewhat like this:
+    
+    ```
+    passdb {
+      driver = sql
+      # Path for SQL configuration file, see example-config/dovecot-sql.conf.ext
+      args = /etc/dovecot/dovecot-sql.conf.ext
+    }
+    ```
+    You may also uncomment the `userdb` block, which enables `prefetch` user database:
+    
+    ```
+    userdb {
+      driver = prefetch
+    }
+    ```
+* Now, the passdb has to be configured properly. Edit the `dovecot-sql.conf.ext` file as follows (make sure to adjust the `connect` line to reflect your actual setup though):
+    ```
+    driver = mysql
+    connect = host=/var/run/mysqld/mysqld.sock dbname=vexim user=vexim password=CHANGE
+    default_pass_scheme = CRYPT
+    password_query = \
+        SELECT `username` AS `user`, `crypt` AS `password`, \
+            `pop` AS `userdb_home`, `uid` AS `userdb_uid`, `gid` AS `userdb_gid` \
+        FROM `users` WHERE `username` = '%u'
+    user_query = \
+        SELECT `pop` AS `home`, `uid`, `gid` \
+        FROM `users` WHERE `username` = '%u'
+    ```
+
+    Dovecot expects the select to return a set of columns with particular names, hence usage of the 'AS' keyword above. Also, this example specifies two queries, even though the first one returns all fields that are necessary. The `user_query` query will be used if you don't enable `prefetch` user database, or if you use Dovecot LDA to deliver e-mails. Either way, even if that query will not be used, there is no harm in having it defined.
+* Now, you have to restart Dovecot and start testing your setup. It should already work!
