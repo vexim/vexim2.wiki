@@ -3,5 +3,5 @@ This page will contain a list of manuals explaining how to configure various dae
 For starters, here's what we have in our current `docs/` folder:
 * Courier
 * Cyrus
-* Dovecot
+* [Dovecot](./Server-configuration:-Dovecot)
 * Exim
