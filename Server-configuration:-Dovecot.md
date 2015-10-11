@@ -47,4 +47,4 @@ In fact, setting Dovecot up to work with Vexim is rather trivial. You have to ch
 
     Dovecot expects the select to return a set of columns with particular names, hence usage of the 'AS' keyword above. Also, this example specifies two queries, even though the first one returns all fields that are necessary. The `user_query` query will be used if you don't enable `prefetch` user database, or if you use Dovecot LDA to deliver e-mails. Either way, even if that query will not be used, there is no harm in having it defined.
 
-If you applied all changes above, you should now restart Dovecot and start testing your setup. It should already work!
+Once you have applied all the changes above, you should now restart Dovecot and start testing your setup. It should already work!
