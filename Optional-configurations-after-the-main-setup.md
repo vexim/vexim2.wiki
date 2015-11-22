@@ -28,3 +28,6 @@ into
 ````
  data = ${lookup mysql{select concat(smtp,'/.Junk') \ 
 ````
+### Auto-configuration for Thunderbird
+When you connect Mozilla Thunderbird to your mail account, you give all configuration details (incoming server, port, ...) manually. You can provide some default settings so that users only have to give their credentials, and Thunderbird downloads the settings itself:
+https://developer.mozilla.org/de/docs/Mozilla/Thunderbird/Autoconfiguration#Configuration_server_at_ISP
