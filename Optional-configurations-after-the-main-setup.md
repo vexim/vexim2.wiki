@@ -16,3 +16,15 @@ noc: root
 security: root
 root: postmaster@example.org
 ````
+
+### Rename the Spam-folder to Junk
+Why? Some mail clients use `Junk` as the Spam-folder by default, so you might want exim to move spam mails to the `Junk` folder instead of `Spam`.
+Go to your main exim configuration file (or conf.d/router/249_vexim_ditch_routers)
+ and change this line:
+````
+ data = ${lookup mysql{select concat(smtp,'/.Spam') \ 
+````
+into
+````
+ data = ${lookup mysql{select concat(smtp,'/.Junk') \ 
+````
