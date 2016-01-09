@@ -32,6 +32,8 @@ _Still missing:_ password-hash, Schirmacher-patch
 ### Exim-configuration
 There is a new configuration file in `docs/configure`. You need to copy the configuration settings from your old `exim4.conf` (ip address, hostname, database-credentials, exim-user). Rename the file to `/etc/exim4.conf` and try to restart exim.
 
+_Still missing:_ Part to edit depending on which exim is used: https://github.com/vexim/vexim2/pull/102
+
 ### Vexim
 Copy the new vexim-files from `vexim/` to your web-root, e.g. `/var/www/`. The configuration file changed slightly, so backup the old one:
 `mv vexim/variables.php vexim/variables.php.old`
