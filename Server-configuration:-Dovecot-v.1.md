@@ -44,3 +44,5 @@ Note: **this manual is for Dovecot v.1**. If you are using Dovecot v.2, you shou
    Dovecot expects the `SELECT` to return a set of columns with particular names, hence usage of the `AS` keyword above.
 
 3. Just restart Dovecot, and it should work.
+
+**SSL/TLS encryption** should always be used to protect your mails and login credentials. You can use the same certificates you created for Exim. There is nothing specific to Vexim here, so just follow the official [SSL configuration guide](http://wiki1.dovecot.org/SSL/DovecotConfiguration) from the Dovecot Wiki. For the cipher selection, we recommend to use a current set of "secure" ciphers, [bettercrypto.org](https://bettercrypto.org/) provides some reviewed default configs in a [PDF file](https://bettercrypto.org/static/applied-crypto-hardening.pdf).
