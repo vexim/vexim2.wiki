@@ -1,7 +1,9 @@
-This page will contain a list of manuals explaining how to configure various daemons (servers) to work with Vexim.
+This page contains a list of manuals explaining how to configure various daemons (servers) to work with Vexim.
 
-For starters, here's what we have in our current `docs/` folder:
+Here is the list of currently available manuals:
 * [Courier](./Server-configuration:-Courier)
-* Cyrus
+* Cyrus (still under `docs/`)
 * [Dovecot](./Server-configuration:-Dovecot)
-* Exim
+* Exim (still under `docs/`)
+
+You are very welcome to improve these manuals or add new ones.
