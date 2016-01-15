@@ -9,7 +9,7 @@ In fact, setting Dovecot up to work with Vexim is rather trivial. You have to ch
     ```
     first_valid_uid = 100
     ```
-* `sql` password database must be enabled (and other `passdb`'s disabled if you only want Dovecot to only serve Vexim virtual users). To do that, open `conf.d/10-auth.conf` file, go to the very bottom of it, and adjust the includes as following:
+* `sql` password database must be enabled (and other `passdb`'s disabled if you want Dovecot to only serve Vexim virtual users). To do that, open `conf.d/10-auth.conf` file, go to the very bottom of it, and adjust the includes as following:
 
     ```
     #!include auth-system.conf.ext
