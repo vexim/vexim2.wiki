@@ -15,24 +15,47 @@ If you don't remember the version you installed, have a look into your database 
 * Everything else is `2.2RC1`, `2.2` or `2.2.1`
 
 ### Password-scheme (hash)
-_Still missing_: Check `clear`-field and `crypt` field. Is the `clear`-field still up to date? What crypt-scheme is used?
-put examples?
+The major change is that the `clear` field of the `users` table will be removed. If you still use the `clear`-field, it can be used to generate the hashed password with a current hashing algorithm (e.g. `SHA-512`).
+(more information to be put in from https://github.com/vexim/vexim2/pull/72)
+
+In case, you already disabled the clear-text password, you can continue using your crypt-scheme. If you want to change the crypt-scheme without clear-text passwords, this is a bit more complicated.
+
+_still missing_: proper reference to migration script.
 
 ## Update process
 Stop exim, the imap-server and your webserver.
 
-_still missing_: Decide on hash-scheme.
-
 First update your database:
 ### Database
 In the folder `setup/migrations/vexim_*_to_*.sql` you find the corresponding migration scripts. If you run `vexim 1.3`, you need to apply the patch to migrate from `1.3` to `1.5`, then from `1.5` to `2.0.1`, ...
+To execute a script, run:
+````
+mysql -u vexim -p database < setup/migrations/vexim_2.2_to_2.3.sql
+````
 
 _Still missing:_ password-hash, Schirmacher-patch
 
 ### Exim-configuration
-There is a new configuration file in `docs/configure`. You need to copy the configuration settings from your old `exim4.conf` (ip address, hostname, database-credentials, exim-user). Rename the file to `/etc/exim4.conf` and try to restart exim.
+There is a new configuration file in `docs/configure`. You need to copy the configuration settings from your old `exim4.conf` (ip address, hostname, database-credentials, exim-user). Rename the file to `/etc/exim4.conf` and try to restart exim. If you personalized your exim4.conf, you'll have to add that again.
 
-_Still missing:_ Part to edit depending on which exim is used: https://github.com/vexim/vexim2/pull/102
+Important: For exim version <4.82, please uncomment this line:
+````
+ OLD_HEADERS_REMOVE = yes
+````
+To increase the security, we only allow user authentication via TLS, so you have to make sure that TLS certificates are properly installed:
+````
+tls_certificate = /etc/exim4/exim.crt
+tls_privatekey = /etc/exim4/exim.key
+tls_dhparam = /etc/exim4/dhparam.pem
+````
+To create DH-parameters, use `openssl dhparam -out /etc/exim4/dhparam.pem 2048` (should be more than 1024 bit: 
+https://weakdh.org/sysadmin.html). This can take some time.
+
+Start exim again:
+````
+service exim4 start
+````
+and check `/var/log/exim4/paniclog` for error.
 
 ### Vexim
 Copy the new vexim-files from `vexim/` to your web-root, e.g. `/var/www/`. The configuration file changed slightly, so backup the old one:
@@ -42,4 +65,6 @@ copy the new one:
 edit `vexim/variables.php` and add the database credentials.
 
 ### IMAP
-_still missing_: check configuration
+If you used the `clear`-field to verify passwords, you need to update your configuration. Furthermore we encourage you to enforce a secure connection (TLS/SSL) for authentication.
+* [Dovecot](https://github.com/vexim/vexim2/wiki/Server-configuration:-Dovecot)
+* [Corier-IMAP](https://github.com/vexim/vexim2/wiki/Server-Configuration:-Courier)
