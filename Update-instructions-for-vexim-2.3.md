@@ -67,4 +67,4 @@ edit `vexim/variables.php` and add the database credentials.
 ### IMAP
 If you used the `clear`-field to verify passwords, you need to update your configuration. Furthermore we encourage you to enforce a secure connection (TLS/SSL) for authentication.
 * [Dovecot](https://github.com/vexim/vexim2/wiki/Server-configuration:-Dovecot)
-* [Corier-IMAP](https://github.com/vexim/vexim2/wiki/Server-Configuration:-Courier)
+* [Courier-IMAP](https://github.com/vexim/vexim2/wiki/Server-configuration:-Courier)
