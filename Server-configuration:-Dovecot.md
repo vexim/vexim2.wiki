@@ -11,7 +11,7 @@ In fact, setting Dovecot up to work with Vexim is rather trivial. You have to ch
     ```
 * In the same file, the path to the Maildir has to be specified:
     ```
-    mail_location=/var/vmail/%d/%n/Maildir
+    mail_location = maildir:/var/vmail/%d/%n/Maildir
     ```
 
 * `sql` password database must be enabled (and other `passdb`'s disabled if you want Dovecot to only serve Vexim virtual users). To do that, open `conf.d/10-auth.conf` file, go to the very bottom of it, and adjust the includes as following:
