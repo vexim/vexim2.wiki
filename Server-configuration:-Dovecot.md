@@ -14,7 +14,11 @@ In fact, setting Dovecot up to work with Vexim is rather trivial. You have to ch
     mail_location = maildir:/var/vmail/%d/%n/Maildir
     ```
 
-* `sql` password database must be enabled (and other `passdb`'s disabled if you want Dovecot to only serve Vexim virtual users). To do that, open `conf.d/10-auth.conf` file, go to the very bottom of it, and adjust the includes as following:
+* `sql` password database must be enabled (and other `passdb`'s disabled if you want Dovecot to only serve Vexim virtual users). This is done in the `conf.d/10-auth.conf` file. First of all, you should only allow plaintext passwords if a secured connection (SSL/TLS) is used:
+    ```
+disable_plaintext_auth = yes
+    ```
+Then use uncomment the SQL-authentication-backend at the very bottom of it, and adjust the includes as following:
 
     ```
     #!include auth-system.conf.ext
