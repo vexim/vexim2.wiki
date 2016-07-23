@@ -58,8 +58,39 @@ Then use uncomment the SQL-authentication-backend at the very bottom of it, and 
         SELECT `pop` AS `home`, `uid`, `gid` \
         FROM `users` WHERE `username` = '%u'
     ```
+Another example with quota support (use this without `prefetch`):
+    ```
+password_query = \
+    SELECT `u`.`username` AS `user`, `u`.`crypt` AS `password`, \
+            `u`.`pop` AS `userdb_home`, `u`.`uid` AS `userdb_uid`, `u`.`gid` AS `userdb_gid`, \
+	    CONCAT('*:bytes=', `u`.`quota`, 'M') AS `userdb_quota_rule`, 'any-cert' AS `starttls` \
+        FROM `users` AS `u` \
+        JOIN `domains` AS `d` ON `d`.`domain_id` = `u`.`domain_id` \
+        WHERE `u`.`username` = '%u' \
+            AND `u`.`enabled` = 1 \
+            AND `u`.`type` IN ('local', 'piped')
 
-    Dovecot expects the `SELECT` to return a set of columns with particular names, hence usage of the `AS` keyword above. Also, this example specifies two queries, even though the first one returns all fields that are necessary. `user_query` will be used if you don't enable `prefetch` user database and/or if you use Dovecot LDA to deliver e-mails. Either way, even if that query won't be used, there is no harm in having it defined.
+user_query = \
+    SELECT `u`.`username` AS `user`, `u`.`crypt` AS `password`, \
+            `u`.`pop` AS `home`, `u`.`uid` AS `uid`, `u`.`gid` AS `gid`, \
+            CONCAT('*:bytes=', `u`.`quota`, 'M') AS `quota_rule` \
+        FROM `users` AS `u` \
+        JOIN `domains` AS `d` ON `d`.`domain_id` = `u`.`domain_id` \
+        WHERE `u`.`username` = '%u' \
+            AND `u`.`enabled` = 1 AND `d`.`enabled` = 1 \
+            AND `u`.`type` IN ('local', 'piped')
+
+iterate_query = \
+    SELECT `u`.`localpart` AS `username`, `d`.`domain` \
+        FROM `maildb_vexim2`.`users` AS `u` \
+        JOIN `maildb_vexim2`.`domains` AS `d` ON `d`.`domain_id` = `u`.`domain_id` \
+        WHERE `u`.`enabled` = 1 AND `d`.`enabled` = 1 \
+            AND `u`.`type` IN ('local', 'piped')
+    ```
+    Dovecot expects the `SELECT` to return a set of columns with particular names, hence usage of the `AS` keyword above.
+    * `password_query` returns all fields that are necessary.
+    * `user_query` will be used if you don't enable `prefetch` user database and/or if you use Dovecot LDA to deliver e-mails. Either way, even if that query won't be used, there is no harm in having it defined.
+    * `iterate_query` will be used by doveadm to iterate over several accounts. Works only without `prefetch`.
 
 **SSL/TLS encryption** should always be used to protect your mails and login credentials. You can use the same certificates you created for Exim. There is nothing specific to Vexim here, so just follow the official [SSL configuration guide](http://wiki2.dovecot.org/SSL/DovecotConfiguration) from the Dovecot Wiki. For the cipher selection, we recommend to use a current set of "secure" ciphers, [bettercrypto.org](https://bettercrypto.org/) provides some reviewed default configs in a [PDF file](https://bettercrypto.org/static/applied-crypto-hardening.pdf).
 
