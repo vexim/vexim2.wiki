@@ -67,7 +67,7 @@ password_query = \
         FROM `users` AS `u` \
         JOIN `domains` AS `d` ON `d`.`domain_id` = `u`.`domain_id` \
         WHERE `u`.`username` = '%u' \
-            AND `u`.`enabled` = 1 \
+            AND `u`.`enabled` = 1 AND `d`.`enabled` = 1 \
             AND `u`.`type` IN ('local', 'piped')
 
 user_query = \
