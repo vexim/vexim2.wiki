@@ -38,7 +38,7 @@ Then use uncomment the SQL-authentication-backend at the very bottom of it, and 
       args = /etc/dovecot/dovecot-sql.conf.ext
     }
     ```
-    You may also uncomment the `userdb` block, which enables `prefetch` user database:
+    You may also uncomment the `userdb` block, which enables `prefetch` user database (but this could break the `doveadm` command):
     
     ```
     userdb {
