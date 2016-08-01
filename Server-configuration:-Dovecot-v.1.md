@@ -1,12 +1,8 @@
 [Dovecot](http://dovecot.org/) is an open source IMAP and POP3 email server for Linux/UNIX-like systems, written with security primarily in mind. This page explains how to configure Dovecot to authenticate users using Vexim database and serve them their e-mail.
 
-Note: **this manual is for Dovecot v.1**. If you are using Dovecot v.2, you should refer to [the other manual](./Server-configuration:-Dovecot) instead.
+Note: **this manual is for Dovecot v.1**. If you are using Dovecot v.2, you should refer to [the other manual](../Server-configuration:-Dovecot) instead. **Also note that this manual is not being maintained and might become outdated as Vexim development progresses.** You are welcome to improve it however. It was written based on personal experience setting up Dovecot 1.2.15 to work with Vexim under Debian 6.0 (Squeeze).
 
-  This short manual is based on my experience setting up Dovecot 1.2.15
-  to work with Vexim under Debian 6.0 (Squeeze). Any additions or
-  improvements to this document are very welcome.
-
-  Setting Dovecot up to work with Vexim is indeed rather trivial:
+Setting up Dovecot v.1 to work with Vexim is indeed rather trivial:
 
 1. Edit `/etc/dovecot/dovecot.conf`. It is documented rather extensively, at least in Debian, so I won't go through everything. The things I had to change for Vexim auth to work were the following:
    * `first_valid_uid` must be low enough for vexim user to be able to log in. For example:
@@ -35,7 +31,7 @@ Note: **this manual is for Dovecot v.1**. If you are using Dovecot v.2, you shou
       ```
       driver = mysql
       connect = host=/var/run/mysqld/mysqld.sock dbname=vexim user=vexim password=CHANGE
-      default_pass_scheme = CRYPT #PLAIN
+      default_pass_scheme = CRYPT
       password_query = \
         SELECT `username` AS `user`, `crypt` AS `password`, \
           `pop` AS `userdb_home`, `uid` AS `userdb_uid`, `gid` AS `userdb_gid` \
