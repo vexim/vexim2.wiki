@@ -4,7 +4,7 @@ The [Courier](http://www.courier-mta.org/) mail transfer agent (MTA) is an integ
 
 If Courier is your server of choice, make sure to install it with MySQL and SSL/TLS support. For example, on Debian and Ubuntu systems, the following command will install Courier with support for IMAP and POP3 protocols, MySQL authentication and SSL/TLS encryption:
 ```
-apt-get install courier-imap courier-imap-ssl courier-pop courier-pop-ssl courier-authlib-mysql courier-authdaemon
+apt-get install courier-imap-ssl courier-pop-ssl courier-authlib-mysql courier-authdaemon
 ```
 
 ### Configuration
