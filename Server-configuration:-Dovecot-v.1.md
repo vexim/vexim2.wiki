@@ -1,6 +1,6 @@
 [Dovecot](http://dovecot.org/) is an open source IMAP and POP3 email server for Linux/UNIX-like systems, written with security primarily in mind. This page explains how to configure Dovecot to authenticate users using Vexim database and serve them their e-mail.
 
-Note: **this manual is for Dovecot v.1**. If you are using Dovecot v.2, you should refer to [the other manual](../Server-configuration:-Dovecot) instead. **Also note that this manual is not being maintained and might become outdated as Vexim development progresses.** You are welcome to improve it however. It was written based on personal experience setting up Dovecot 1.2.15 to work with Vexim under Debian 6.0 (Squeeze).
+Note: **this manual is for Dovecot v.1**. If you are using Dovecot v.2, you should refer to [the other manual](https://github.com/vexim/vexim2/wiki/Server-configuration:-Dovecot) instead. **Also note that this manual is not being maintained and might become outdated as Vexim development progresses.** You are welcome to improve it however. It was written based on personal experience setting up Dovecot 1.2.15 to work with Vexim under Debian 6.0 (Squeeze).
 
 Setting up Dovecot v.1 to work with Vexim is indeed rather trivial:
 
