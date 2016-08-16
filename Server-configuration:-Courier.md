@@ -63,6 +63,10 @@ You can enforce an encrypted connection:
 
 For **POP3**, the procedure is similar, and the certfile `pop3d.pem` is identical to `imapd.pem`. If you want, you may specify the same certfile in both config files.
 
+Now we must disable the unsecure SSLv2 and SSLv3:
+edit `/etc/courier/imapd-ssl` and `/etc/courier/pop3d-ssl`:
+````
+TLS_PROTOCOL="TLS1_1:TLS1"
+TLS_STARTTLS_PROTOCOL="TLS1_1:TLS1"
+````
 After making changes, don't forget to restart `courier-*`.
-
-_still missing (or good links): recommended ciphers, disable sslv2/3_.
