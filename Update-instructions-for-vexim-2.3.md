@@ -20,8 +20,6 @@ The major change is that the `clear` field of the `users` table will be removed.
 
 In case, you already disabled the clear-text password, you can continue using your crypt-scheme. If you want to change the crypt-scheme without clear-text passwords, this is a bit more complicated.
 
-_still missing_: proper reference to migration script.
-
 ## Update process
 Stop exim, the imap-server and your webserver.
 
@@ -32,8 +30,10 @@ To execute a script, run:
 ````
 mysql -u vexim -p database < setup/migrations/vexim_2.2_to_2.3.sql
 ````
+The script re-hashes the password, therefore the `clear`-field must be up-to-date. In case you disabled it yourself, you must comment out the re-hashing: https://github.com/vexim/vexim2/blob/master/setup/migrations/vexim_2.2_to_2.3_mysql.sql#L39-L41. We are not sure, which versions are in use, so if you are not sure, please ask on our mailing list: https://groups.google.com/forum/#!forum/vexim
 
-_Still missing:_ password-hash, Schirmacher-patch
+There have been several patches. If you used the Schirmacher-patch (https://www.schirmacher.de/display/INFO/improved+Vexim+frontend+and+bug+fixes), you can migrate these settings, you need to uncomment these lines:
+https://github.com/vexim/vexim2/blob/master/setup/migrations/vexim_2.2_to_2.3_mysql.sql#L134-L136. For other patches, please use the mailinglist as well: https://groups.google.com/forum/#!forum/vexim
 
 ### Exim-configuration
 There is a new configuration file in `docs/configure`. You need to copy the configuration settings from your old `exim4.conf` (ip address, hostname, database-credentials, exim-user). Rename the file to `/etc/exim4.conf` and try to restart exim. If you personalized your exim4.conf, you'll have to add that again.
@@ -55,14 +55,14 @@ Start exim again:
 ````
 service exim4 start
 ````
-and check `/var/log/exim4/paniclog` for error.
+and check `/var/log/exim4/paniclog` for error. External services provide an excellent help to verify your SSL settings: e.g. https://ssl-tools.net/mailservers
 
 ### Vexim
-Copy the new vexim-files from `vexim/` to your web-root, e.g. `/var/www/`. The configuration file changed slightly, so backup the old one:
+Copy the new vexim-files from `vexim/` to your web-root, e.g. `/var/www/`. The configuration file changed slightly (we added some options), so backup the old one:
 `mv vexim/variables.php vexim/variables.php.old`
 copy the new one:
 `cp vexim/variables.php.example vexim/variables.php`
-edit `vexim/variables.php` and add the database credentials.
+edit `vexim/variables.php` and add the database credentials (and other settings from your original file).
 
 ### IMAP
 If you used the `clear`-field to verify passwords, you need to update your configuration. Furthermore we encourage you to enforce a secure connection (TLS/SSL) for authentication.
