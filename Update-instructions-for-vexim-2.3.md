@@ -1,42 +1,42 @@
 ## Backup
-Please backup all data that you can revert to your current setup if something fails. This should comprise:
-* the mysql-database `vexim`
-* the exim configuration folder `/etc/exim4/*`
-* the vexim-files `/var/www/vexim`
+First and foremost, backup all data so that you can revert to your current setup if something fails. This should comprise:
+* the MySQL database (most likely `vexim`)
+* the Exim configuration folder `/etc/exim4/`
+* Vexim files (probably `/var/www/vexim`)
 
-## Information you will need
-### Version of exim
+## Information You Will Need
+### Version of Exim
 Enter on command line: `exim4 -v`
-### Version of vexim
-If you don't remember the version you installed, have a look into your database (start this list from the top).
-* Your `users`-table doesn't contain a column `status`, you are running `vexim 1.3`
-* You don't have the tables `blocklists`, `domainalias` or `domains` then your version is `vexim 1.5`
-* You don't have the table `groups` and `group_contents`, then your version is `vexim 2.0.1`
-* Everything else is `2.2RC1`, `2.2` or `2.2.1`
+### Version of Vexim
+If you don't remember the version you installed, have a look into your database (start this list from the top):
+* if your `users` table doesn't contain the `status` column, and all the conditions below apply, you are running `vexim 1.3` or earlier
+* if you don't have the `blocklists`, `domainalias` and `domains` tables, and the conditions below apply, then your version is `vexim 1.5`
+* if you don't have the `groups` and `group_contents` tables, then your version is `vexim 2.0.1` (or `2.0`)
+* everything else is `2.2RC1`, `2.2` or `2.2.1`
+* **special case**: if your `users` table has `movedelete` and `on_rewritesubject` columns, you're most likely using Arne Schirmacher's patched version of `vexim 2.2RC1`
 
-## Update process
-Stop exim, the imap-server and your webserver.
+## Update Process
+Stop Exim, the IMAP server and your webserver.
 
 First update your database:
 ### Database
-In the folder `setup/migrations/vexim_*_to_*.sql` you find the corresponding migration scripts. If you run `vexim 1.3`, you need to apply the patch to migrate from `1.3` to `1.5`, then from `1.5` to `2.0.1`, ...
+In the folder `setup/migrations/` you will find the migration scripts. You have to apply these sequentially, starting with the one upgrading your version to the next one and so on. For example, if you are currently running `vexim 1.3`, you have to apply the patch to migrate from `1.3` to `1.5`, then from `1.5` to `2.0.1`, and so on.
 To execute a script, run:
 ````
-mysql -u vexim -p database < setup/migrations/vexim_2.2_to_2.3.sql
+mysql -u vexim -p DATABASE_NAME < setup/migrations/FILE_NAME
 ````
-The script re-hashes the password, therefore the `clear`-field must be up-to-date. In case you disabled it manually, you must comment out the re-hashing: https://github.com/vexim/vexim2/blob/master/setup/migrations/vexim_2.2_to_2.3_mysql.sql#L39-L41. If the password hashes start with `$6$`, you can continue. In all other cases, it is better to ask on our mailing list: https://groups.google.com/forum/#!forum/vexim
+The last script (`vexim_2.2_to_2.3_mysql.sql`) will re-hash passwords for all users, which have `clear` and `crypt` fields in sync. By default, SHA-512 hashes will be used. If you want to use different hashes, open `vexim_2.2_to_2.3_mysql.sql` and define a [different salt prefix instead of `$6$`](https://github.com/vexim/vexim2/blob/master/setup/migrations/vexim_2.2_to_2.3_mysql.sql#L12). If you don't want any re-hashing to happen, just comment out this definition. In all other cases, it is better to ask on our [mailing list](https://groups.google.com/forum/#!forum/vexim).
 
-There have been several patches to add features and remove bugs. For the Schirmacher-patch (https://www.schirmacher.de/display/INFO/improved+Vexim+frontend+and+bug+fixes), uncomment these lines in order to migrate:
-https://github.com/vexim/vexim2/blob/master/setup/migrations/vexim_2.2_to_2.3_mysql.sql#L134-L136. For other patches, please use the mailinglist as well: https://groups.google.com/forum/#!forum/vexim
+There have been several patches to add features and remove bugs. If you are using [Arne Schirmacher's patch](https://www.schirmacher.de/display/INFO/improved+Vexim+frontend+and+bug+fixes), uncomment [these lines](https://github.com/vexim/vexim2/blob/master/setup/migrations/vexim_2.2_to_2.3_mysql.sql#L134-L136) at the end of `vexim_2.2_to_2.3_mysql.sql` in order to migrate Arne's custom functionality. For other patches, please consult the [mailing list](https://groups.google.com/forum/#!forum/vexim) as well.
 
-### Exim-configuration
-There is a new configuration file in `docs/configure`. You need to copy the configuration settings from your old `exim4.conf` (ip address, hostname, database-credentials, exim-user). Rename the file to `/etc/exim4.conf` and try to restart exim. If you personalized your exim4.conf, you'll have to add that again.
+### Exim Configuration
+There is a new configuration file in `docs/configure`. Make a copy of it and update the copy with the configuration settings from your old `exim4.conf` (ip address, hostname, database credentials, exim user). Rename this copy to `/etc/exim4.conf` and try to restart Exim. If you personalized your exim4.conf, you'll have to add these changes again.
 
-Important: For exim version <4.82, please uncomment this line:
+Important: For Exim version <4.82, please uncomment this line:
 ````
  OLD_HEADERS_REMOVE = yes
 ````
-To increase the security, we only allow user authentication via TLS, so you have to make sure that TLS certificates are properly installed:
+To increase security, we only allow user authentication via TLS, so you have to make sure that TLS certificates are properly installed:
 ````
 tls_certificate = /etc/exim4/exim.crt
 tls_privatekey = /etc/exim4/exim.key
@@ -45,20 +45,24 @@ tls_dhparam = /etc/exim4/dhparam.pem
 To create DH-parameters, use `openssl dhparam -out /etc/exim4/dhparam.pem 2048` (should be more than 1024 bit: 
 https://weakdh.org/sysadmin.html). This can take some time.
 
-Start exim again:
+Start Exim again:
 ````
 service exim4 start
 ````
-and check `/var/log/exim4/paniclog` for error. External services provide an excellent help to verify your SSL settings: e.g. https://ssl-tools.net/mailservers
+and check `/var/log/exim4/paniclog` for errors.
+
+You can verify your SSL settings with the help of some external services, e.g. https://ssl-tools.net/mailservers.
 
 ### Vexim
-Copy the new vexim-files from `vexim/` to your web-root, e.g. `/var/www/`. The configuration file changed slightly (we added some options), so backup the old one:
-`mv vexim/variables.php vexim/variables.php.old`
-copy the new one:
-`cp vexim/variables.php.example vexim/variables.php`
-edit `vexim/variables.php` and add the database credentials (and other settings from your original file).
+Copy the new vexim files from `vexim/` to your web-root, e.g. `/var/www/`.
 
-### IMAP
-If you used the `clear`-field to verify passwords, you need to update your configuration. Furthermore we encourage you to enforce a secure connection (TLS/SSL) for authentication.
-* [Dovecot](https://github.com/vexim/vexim2/wiki/Server-configuration:-Dovecot)
-* [Courier-IMAP](https://github.com/vexim/vexim2/wiki/Server-configuration:-Courier)
+The configuration file format has changed, so backup the old one:
+`mv vexim/config/variables.php vexim/config/variables.php.old`
+copy the new one:
+`cp vexim/config/variables.php.example vexim/config/variables.php`
+edit `vexim/config/variables.php` and add the correct database credentials (and other settings from your original file).
+
+Please note that the format for `$dsn` has changed in `vexim 2.3` since we are now using PDO instead of PEAR-DB. You should **NOT** copy this variable from your old file.
+
+### POP3, IMAP etc.
+If you used the `clear` field to verify passwords, you need to update your configuration. Furthermore we encourage you to enforce a secure connection (TLS/SSL) for authentication. [Here we have some manuals](./Server-configuration) for integrating Vexim with various third-party software. You will also find some manuals under [`docs/clients/`](https://github.com/vexim/vexim2/tree/master/docs/clients) in the source distribution.
