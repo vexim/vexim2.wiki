@@ -163,6 +163,25 @@ In fact, setting Dovecot up to work with Vexim is rather trivial. You have to ch
 
         For the reference`STORAGE` values are reported in KiB ([Kibibytes](https://en.wikipedia.org/wiki/Kibibyte)).
 
-**SSL/TLS encryption** should always be used to protect your mails and login credentials. You can use the same certificates you created for Exim. There is nothing specific to Vexim here, so just follow the official [SSL configuration guide](http://wiki2.dovecot.org/SSL/DovecotConfiguration) from the Dovecot Wiki. For the cipher selection, we recommend to use a current set of "secure" ciphers, [bettercrypto.org](https://bettercrypto.org/) provides some reviewed default configs in a [PDF file](https://bettercrypto.org/static/applied-crypto-hardening.pdf).
+**SSL/TLS encryption** should always be used to protect your mails and login credentials. You can use the same certificates you created for Exim. There is nothing specific to Vexim here, so just follow the official [SSL configuration guide](http://wiki2.dovecot.org/SSL/DovecotConfiguration) from the Dovecot Wiki. For the cipher selection, we recommend to use a current set of "secure" ciphers, [bettercrypto.org](https://bettercrypto.org/) provides some reviewed default configs in a [PDF file](https://bettercrypto.org/static/applied-crypto-hardening.pdf) for `/etc/dovecot/conf.d/10-ssl.conf`:
+````
+# SSL/TLS support: yes, no, required. <doc/wiki/SSL.txt>
+ssl = yes
+# SSL protocols to use, disable SSL, use TLS only
+ssl_protocols = !SSLv3 !SSLv2
+# SSL ciphers to use
+ssl_cipher_list = EDH+CAMELLIA:EDH+aRSA:EECDH+aRSA+AESGCM:EECDH+aRSA+SHA256:EECDH\
+\:+CAMELLIA128:+AES128:+SSLv3:!aNULL:!eNULL:!LOW:!3DES:!MD5:!EXP:!PSK:!DSS:!RC4\
+\:!SEED:!IDEA:!ECDSA:kEDH:CAMELLIA128-SHA:AES128-SHA
+# Prefer the server's order of ciphers over client's. (Dovecot >=2.2.6 Required)
+ssl_prefer_server_ciphers = yes
+# Diffie-Hellman parameters length (Default is 1024, Dovecot >=2.2.7 Required)
+# ToDo: for ReGenerating DH-Parameters:
+# manually delete /var/lib/dovecot/ssl-parameters.dat and restart
+# Dovecot to regenerate /var/lib/dovecot/ssl-parameters.dat
+ssl_dh_parameters_length = 2048
+# Disable Compression (Dovecot >= 2.2.14 Required, check with `dovecot --version`)
+# ssl_options = no_compression
+````
 
 Once you have applied all the changes above, you should restart Dovecot and start testing your setup. It should already work!
