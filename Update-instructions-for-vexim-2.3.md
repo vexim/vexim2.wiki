@@ -14,12 +14,6 @@ If you don't remember the version you installed, have a look into your database 
 * You don't have the table `groups` and `group_contents`, then your version is `vexim 2.0.1`
 * Everything else is `2.2RC1`, `2.2` or `2.2.1`
 
-### Password-scheme (hash)
-The major change is that the `clear` field of the `users` table will be removed. If you still use the `clear`-field, it can be used to generate the hashed password with a current hashing algorithm (e.g. `SHA-512`).
-(more information to be put in from https://github.com/vexim/vexim2/pull/72)
-
-In case, you already disabled the clear-text password, you can continue using your crypt-scheme. If you want to change the crypt-scheme without clear-text passwords, this is a bit more complicated.
-
 ## Update process
 Stop exim, the imap-server and your webserver.
 
@@ -30,9 +24,9 @@ To execute a script, run:
 ````
 mysql -u vexim -p database < setup/migrations/vexim_2.2_to_2.3.sql
 ````
-The script re-hashes the password, therefore the `clear`-field must be up-to-date. In case you disabled it yourself, you must comment out the re-hashing: https://github.com/vexim/vexim2/blob/master/setup/migrations/vexim_2.2_to_2.3_mysql.sql#L39-L41. We are not sure, which versions are in use, so if you are not sure, please ask on our mailing list: https://groups.google.com/forum/#!forum/vexim
+The script re-hashes the password, therefore the `clear`-field must be up-to-date. In case you disabled it manually, you must comment out the re-hashing: https://github.com/vexim/vexim2/blob/master/setup/migrations/vexim_2.2_to_2.3_mysql.sql#L39-L41. If the password hashes start with `$6$`, you can continue. In all other cases, it is better to ask on our mailing list: https://groups.google.com/forum/#!forum/vexim
 
-There have been several patches. If you used the Schirmacher-patch (https://www.schirmacher.de/display/INFO/improved+Vexim+frontend+and+bug+fixes), you can migrate these settings, you need to uncomment these lines:
+There have been several patches to add features and remove bugs. For the Schirmacher-patch (https://www.schirmacher.de/display/INFO/improved+Vexim+frontend+and+bug+fixes), uncomment these lines in order to migrate:
 https://github.com/vexim/vexim2/blob/master/setup/migrations/vexim_2.2_to_2.3_mysql.sql#L134-L136. For other patches, please use the mailinglist as well: https://groups.google.com/forum/#!forum/vexim
 
 ### Exim-configuration
