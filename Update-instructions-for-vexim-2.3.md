@@ -13,7 +13,7 @@ If you don't remember the version you installed, have a look into your database 
 * if you don't have the `blocklists`, `domainalias` and `domains` tables, and the conditions below apply, then your version is `vexim 1.5`
 * if you don't have the `groups` and `group_contents` tables, then your version is `vexim 2.0.1` (or `2.0`)
 * everything else is `2.2RC1`, `2.2` or `2.2.1`
-* **special case**: if your `users` table has `movedelete` and `on_rewritesubject` columns, you're most likely using Arne Schirmacher's patched version of `vexim 2.2RC1`
+* **special case**: if your `users` table has `movedelete` and `on_rewritesubject` columns, you're most likely using one of `vexim 2.2` versions with [Arne Schirmacher's patch](https://www.schirmacher.de/display/INFO/improved+Vexim+frontend+and+bug+fixes)
 
 ## Update Process
 Stop Exim, the IMAP server and your webserver.
@@ -21,14 +21,15 @@ Stop Exim, the IMAP server and your webserver.
 First update your database:
 ### Database
 In the folder `setup/migrations/` you will find the migration scripts. You have to apply these sequentially, starting with the one upgrading your version to the next one and so on. For example, if you are currently running `vexim 1.3`, you have to apply the patch to migrate from `1.3` to `1.5`, then from `1.5` to `2.0.1`, and so on.
+
+The last script ([`vexim_2.2_to_2.3_mysql.sql`](https://github.com/vexim/vexim2/blob/master/setup/migrations/vexim_2.2_to_2.3_mysql.sql)) will re-hash passwords for all users, which have `clear` and `crypt` fields in sync. By default, SHA-512 hashes will be used. If you want to use different hashes, open `vexim_2.2_to_2.3_mysql.sql` and define a [different salt prefix instead of `$6$`](https://github.com/vexim/vexim2/blob/master/setup/migrations/vexim_2.2_to_2.3_mysql.sql#L12). If you don't want password re-hashing to happen, just comment out this definition. In all other cases, it is better to ask on our [mailing list](https://groups.google.com/forum/#!forum/vexim).
+
+There have been several patches to add features to Vexim and/or remove bugs. If you are using [Arne Schirmacher's patch](https://www.schirmacher.de/display/INFO/improved+Vexim+frontend+and+bug+fixes), uncomment [these lines](https://github.com/vexim/vexim2/blob/master/setup/migrations/vexim_2.2_to_2.3_mysql.sql#L134-L136) at the end of `vexim_2.2_to_2.3_mysql.sql` in order to migrate Arne's custom functionality. For other patches, please consult the [mailing list](https://groups.google.com/forum/#!forum/vexim) as well.
+
 To execute a script, run:
 ````
-mysql -u vexim -p DATABASE_NAME < setup/migrations/FILE_NAME
+mysql -u vexim -p DATABASE_NAME < setup/migrations/SCRIPT_FILE_NAME
 ````
-The last script (`vexim_2.2_to_2.3_mysql.sql`) will re-hash passwords for all users, which have `clear` and `crypt` fields in sync. By default, SHA-512 hashes will be used. If you want to use different hashes, open `vexim_2.2_to_2.3_mysql.sql` and define a [different salt prefix instead of `$6$`](https://github.com/vexim/vexim2/blob/master/setup/migrations/vexim_2.2_to_2.3_mysql.sql#L12). If you don't want any re-hashing to happen, just comment out this definition. In all other cases, it is better to ask on our [mailing list](https://groups.google.com/forum/#!forum/vexim).
-
-There have been several patches to add features and remove bugs. If you are using [Arne Schirmacher's patch](https://www.schirmacher.de/display/INFO/improved+Vexim+frontend+and+bug+fixes), uncomment [these lines](https://github.com/vexim/vexim2/blob/master/setup/migrations/vexim_2.2_to_2.3_mysql.sql#L134-L136) at the end of `vexim_2.2_to_2.3_mysql.sql` in order to migrate Arne's custom functionality. For other patches, please consult the [mailing list](https://groups.google.com/forum/#!forum/vexim) as well.
-
 ### Exim Configuration
 There is a new configuration file in `docs/configure`. Make a copy of it and update the copy with the configuration settings from your old `exim4.conf` (ip address, hostname, database credentials, exim user). Rename this copy to `/etc/exim4.conf` and try to restart Exim. If you personalized your exim4.conf, you'll have to add these changes again.
 
