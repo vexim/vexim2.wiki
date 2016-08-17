@@ -72,5 +72,7 @@ edit `vexim/config/variables.php` and add the correct database credentials (and 
 
 Please note that the format for `$dsn` has changed in `vexim 2.3` since we are now using PDO instead of PEAR-DB. You should **NOT** copy this variable from your old file.
 
+Some features have been turned off by default but could be interesting for you. Have a look on some [Optional Configuration](../Optional-configurations) settings.
+
 ### POP3, IMAP etc.
 If you used the `clear` field to verify passwords, you need to update your configuration. Furthermore we encourage you to enforce a secure connection (TLS/SSL) for authentication. [Here we have some manuals](./Server-configuration) for integrating Vexim with various third-party software. You will also find some manuals under [`docs/clients/`](https://github.com/vexim/vexim2/tree/master/docs/clients) in the source distribution.
