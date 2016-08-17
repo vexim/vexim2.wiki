@@ -10,7 +10,7 @@ First and foremost, backup all data so that you can revert to your current setup
 
 ## Information You Will Need
 ### Version of Exim
-Enter on command line: `exim4 -v`
+Enter on command line: `exim4 --version`
 ### Version of Vexim
 If you don't remember the version you installed, have a look into your database (start this list from the top):
 * if your `users` table doesn't contain the `status` column, and all the conditions below apply, you are running `vexim 1.3` or earlier
