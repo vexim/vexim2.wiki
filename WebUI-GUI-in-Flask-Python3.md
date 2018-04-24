@@ -14,3 +14,7 @@ This Page contains Ideas about a new WebUI/GUI implementation in Flask/Python3.
 - Add enabled field to domainalias table
 
 # Screenshots
+## Domainlist
+![Domainlist](https://github.com/runout-at/vexim2-2016/blob/runout-at-veximpy/veximpy/veximpy-domainlist.png)
+## Accountlist
+![Accountlist](https://github.com/runout-at/vexim2-2016/blob/runout-at-veximpy/veximpy/veximpy-accountlist.png)
