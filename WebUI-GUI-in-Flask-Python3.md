@@ -1,5 +1,10 @@
 This Page contains Ideas about a new WebUI/GUI implementation in Flask/Python3.
 
+# Requirements
+- Flask/Python3
+- Bootstrap
+- Fontawesome
+
 # Already implemented
 - Full login support for Siteadmin, Postmaster and Users with a role System.
 - List-Views for Domains and Accounts.
