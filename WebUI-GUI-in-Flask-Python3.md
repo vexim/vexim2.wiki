@@ -12,3 +12,5 @@ This Page contains Ideas about a new WebUI/GUI implementation in Flask/Python3.
 # Needed changes
 - Add role field to user table
 - Add enabled field to domainalias table
+
+# Screenshots
