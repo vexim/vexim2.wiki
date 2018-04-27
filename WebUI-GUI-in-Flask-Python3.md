@@ -9,9 +9,11 @@ This Page contains Ideas about a new WebUI/GUI implementation in Flask/Python3.
 - Full login support for Siteadmin, Postmaster and Users with a role System.
 - List-Views for Domains and Accounts.
 - Enable/Disable for Domains and Accounts.
+- Add/Edit Domain
 
 # Wishlist
-- Views for editing anything
+- Views for add/edit Accounts
+- View for add/edit Alias Domain
 - Flexible config system
 
 # Needed changes
