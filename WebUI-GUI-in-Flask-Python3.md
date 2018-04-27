@@ -23,3 +23,5 @@ This Page contains Ideas about a new WebUI/GUI implementation in Flask/Python3.
 ![Domainlist](https://github.com/runout-at/vexim2-2016/blob/runout-at-veximpy/veximpy/veximpy-domainlist.png)
 ## Accountlist
 ![Accountlist](https://github.com/runout-at/vexim2-2016/blob/runout-at-veximpy/veximpy/veximpy-accountlist.png)
+## Add/edit domain
+![Accountlist](https://github.com/runout-at/vexim2-2016/blob/runout-at-veximpy/veximpy/veximpy-domain_add.png)
