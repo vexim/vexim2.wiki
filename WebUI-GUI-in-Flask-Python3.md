@@ -15,10 +15,11 @@ This Page contains Ideas about a new WebUI/GUI implementation in Flask/Python3.
 - Views for add/edit Accounts
 - View for add/edit Alias Domain
 - Flexible config system
+- REST API
 
 # Needed changes
-- Add role field to user table
-- Add enabled field to domainalias table
+- Add role field to `user` table
+- Add enabled field to `domainalias` table
 
 # Screenshots
 ## Domainlist
