@@ -114,7 +114,7 @@ In fact, setting Dovecot up to work with Vexim is rather trivial. You have to ch
 
     iterate_query = \
       SELECT \
-          `u`.`username` AS `user`, \
+          CONCAT(`u`.`localpart`, '@', `d`.`domain`) AS `user`, \
           `d`.`domain` \
         FROM `users` AS `u` \
           JOIN `domains` AS `d` ON `d`.`domain_id` = `u`.`domain_id` \
