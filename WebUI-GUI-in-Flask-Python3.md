@@ -50,6 +50,9 @@ This Page contains Ideas about a new WebUI/GUI implementation in Flask/Python3.
 - Add/Edit/Delete Local Account
 
 # Wishlist
+
+- List-Views for Local Accounts
+  - Quota/Used, with colored %-bar
 - Views for different kinds of accounts, add/edit accounts
 - Flexible config system
 - REST API
