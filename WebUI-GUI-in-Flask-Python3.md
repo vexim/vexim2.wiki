@@ -48,6 +48,7 @@ This Page contains Ideas about a new WebUI/GUI implementation in Flask/Python3.
 - Enable/Disable for Domains and Accounts.
 - Add/Edit/Delete Domain
 - Add/Edit/Delete Local Account
+- Branding. Logo in header from domain related ressource directory
 
 # Wishlist
 
