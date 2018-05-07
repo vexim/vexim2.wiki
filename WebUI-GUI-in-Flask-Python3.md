@@ -36,7 +36,7 @@ This Page contains Ideas about a new WebUI/GUI implementation in Flask/Python3.
   - Realname
   - Username
   - Loclpart
-  - Pieped
+  - Piped
   - Forwarded
   - Siteadmin
   - Postmaster
