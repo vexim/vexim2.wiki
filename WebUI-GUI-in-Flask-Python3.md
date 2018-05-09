@@ -5,7 +5,8 @@ This Page contains Ideas about a new WebUI/GUI implementation in Flask/Python3.
 - Bootstrap
 - Fontawesome or other iconset
 - Responsive UI
-- DB abstraction with SQLAlchemy http://docs.sqlalchemy.org/en/latest/core/engines.html
+- DB abstraction with SQLAlchemy
+  - http://docs.sqlalchemy.org/en/latest/core/engines.html
 
 # Already implemented
 - Full login support for Siteadmin, Postmaster and Users with a role System.
@@ -59,13 +60,14 @@ This Page contains Ideas about a new WebUI/GUI implementation in Flask/Python3.
 - Views for different kinds of accounts, add/edit accounts
 - Plug-in system
 - 2-Factor-Authentication (U2F) for the web-interface.
-  https://blog.miguelgrinberg.com/post/two-factor-authentication-with-flask
-  https://www.twilio.com/docs/authy/tutorials/two-factor-authentication-python-flask
+  - https://blog.miguelgrinberg.com/post/two-factor-authentication-with-flask
+  - https://www.twilio.com/docs/authy/tutorials/two-factor-authentication-python-flask
 - Authentication backends (ldap, oauth,...)
 - easier UI customization
 - Flexible config system
 - REST API
 - Command line interface
+  - http://flask.pocoo.org/docs/1.0/cli/
 - Installation scripts
 - Instructions for integration in PHP websites
 
