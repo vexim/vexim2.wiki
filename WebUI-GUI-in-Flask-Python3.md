@@ -59,6 +59,7 @@ This Page contains Ideas about a new WebUI/GUI implementation in Flask/Python3.
 - Views for different kinds of accounts, add/edit accounts
 - Plug-in system
 - 2-Factor-Authentication (U2F) for the web-interface.
+  https://blog.miguelgrinberg.com/post/two-factor-authentication-with-flask
   https://www.twilio.com/docs/authy/tutorials/two-factor-authentication-python-flask
 - Authentication backends (ldap, oauth,...)
 - easier UI customization
