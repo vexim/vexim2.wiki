@@ -3,7 +3,9 @@ This Page contains Ideas about a new WebUI/GUI implementation in Flask/Python3.
 # Requirements
 - Flask/Python3
 - Bootstrap
-- Fontawesome
+- Fontawesome or other iconset
+- Responsive UI
+- DB abstraction with SQLAlchemy http://docs.sqlalchemy.org/en/latest/core/engines.html
 
 # Already implemented
 - Full login support for Siteadmin, Postmaster and Users with a role System.
@@ -55,8 +57,15 @@ This Page contains Ideas about a new WebUI/GUI implementation in Flask/Python3.
 - List-Views for Local Accounts
   - Quota/Used, with colored %-bar
 - Views for different kinds of accounts, add/edit accounts
+- Plug-in system
+- 2-Factor-Authentication (U2F) for the web-interface.
+- Authentication backends (ldap, oauth,...)
+- easier UI customization
 - Flexible config system
 - REST API
+- Command line interface
+- Installation scripts
+- Instructions for integration in PHP websites
 
 # Needed changes
 - Add role field to `user` table
