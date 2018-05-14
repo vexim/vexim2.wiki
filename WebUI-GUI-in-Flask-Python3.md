@@ -11,6 +11,15 @@ This Page contains Ideas about a new WebUI/GUI implementation in Flask/Python3.
 # Install & Upgrade
 
 If you get some `Duplicate index` warnings - ignore them.
+
+## Install Python3 environment
+
+Call `bash pysetup.sh`
+
+This creates a virtual environment under `venv` and modified templates for nginx and uwsgi under `doc`
+
+If a domain/server name is provided as first parameter it will be used for the nginx template. 
+
 ## install a new vexim DB
 Create a DB and a DB user.
 
@@ -34,6 +43,14 @@ Then call (with 3 parameters):
 You will be prompted for a target DB host, port, user and password.
 It will call the `bash dbreinit.sh <targetDBname>` script in the end.
 More information can be found inside this script file.
+
+## NGINX, UWSGI
+
+Sample files can be found under the `doc` directory.
+
+Make sure you have certificates for the domain(s)
+
+Review, edit and copy these files to `/etc/nginx/sites-available` and `/etc/uwsgi/apps-available`. Set appropriate symlinks in the *-enabled directories and restart nginx/uwsgi.
 
 # Already implemented
 - Full login support for Siteadmin, Postmaster and Users with a role System.
