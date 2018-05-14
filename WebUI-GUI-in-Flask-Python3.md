@@ -8,6 +8,33 @@ This Page contains Ideas about a new WebUI/GUI implementation in Flask/Python3.
 - DB abstraction with SQLAlchemy
   - http://docs.sqlalchemy.org/en/latest/core/engines.html
 
+# Install & Upgrade
+
+If you get some `Duplicate index` warnings - ignore them.
+## install a new vexim DB
+Create a DB and a DB user.
+
+Then simply call:
+
+`bash dbreinit.sh <targetDBname>`
+
+This will create tables in the DB <targetDBname>.
+If \<targetDBname\> is ommited, 'veximdbtest' will be used.
+This script will copy `app/models/models_orig.py` with the \<targetDBname\> as DB to `app/models/models.py`
+
+## upgrade an existing vexim2 DB
+Migration will be done to a new DB. (in-place-migration is not supported)
+
+Create a DB user for the new DB.
+
+Then call (with 3 parameters):
+
+`bash dbmigration-mysql.sh <dumpfile.sql> <originDBname> <targetDBname>`
+
+You will be prompted for a target DB host, port, user and password.
+It will call the `bash dbreinit.sh <targetDBname>` script in the end.
+More information can be found inside this script file.
+
 # Already implemented
 - Full login support for Siteadmin, Postmaster and Users with a role System.
 - Intelligent login: try first given login, then add domain from actual URI and try to strip subdomain parts (one by one)
@@ -68,7 +95,8 @@ This Page contains Ideas about a new WebUI/GUI implementation in Flask/Python3.
 - REST API
 - Command line interface
   - http://flask.pocoo.org/docs/1.0/cli/
-- Installation scripts
+- Installation scripts fot mysql
+- Installation scripts fot pgsql
 - Instructions for integration in PHP websites
 
 # Needed changes
