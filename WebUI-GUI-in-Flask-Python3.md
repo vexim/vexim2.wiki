@@ -55,6 +55,9 @@ Review, edit and copy these files to `/etc/nginx/sites-available` and `/etc/uwsg
 # Already implemented
 - Full login support for Siteadmin, Postmaster and Users with a role System.
 - Intelligent login: try first given login, then add domain from actual URI and try to strip subdomain parts (one by one)
+- Config of password characters per domain
+- Config of defaults and settings in `app/config/settings.py`
+
 - List-Views for Local Domains
   - Domain name
   - IP where an Relay points to
@@ -96,6 +99,7 @@ Review, edit and copy these files to `/etc/nginx/sites-available` and `/etc/uwsg
 - Add/Edit/Delete Domain
 - Add/Edit/Delete Local Account
 - Branding. Logo in header from domain related ressource directory
+- First example for automated tests
 
 # Wishlist
 
