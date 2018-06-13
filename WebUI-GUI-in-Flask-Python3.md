@@ -99,7 +99,7 @@ Review, edit and copy these files to `/etc/nginx/sites-available` and `/etc/uwsg
 - Add/Edit/Delete Domain
 - Add/Edit/Delete Local Account
 - Branding. Logo in header from domain related ressource directory
-- First example for automated tests
+- Some automated tests for Login, Views, Validators
 
 # Wishlist
 
@@ -123,6 +123,7 @@ Review, edit and copy these files to `/etc/nginx/sites-available` and `/etc/uwsg
 # Needed changes
 - Add role field to `user` table
 - Add enabled field to `domainalias` table
+- Add comment fields for domains and users
 
 # Screenshots
 ## Domainlist
