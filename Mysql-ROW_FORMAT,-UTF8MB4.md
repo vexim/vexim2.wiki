@@ -5,6 +5,7 @@ which was caused on trying to solve a problem with DB lookups on header fields b
 I found an interesting solution to dump-modify-reimport a whole database.
 
 The new server has following in the config:
+(deprecated: MariaDB >=10.2 https://mariadb.com/kb/en/innodb-system-variables/#innodb_large_prefix)
 ```
 default_storage_engine  = InnoDB
 innodb_file_format      = Barracuda
