@@ -1,7 +1,7 @@
 This page contains a list of manuals explaining how to configure various daemons (servers) to work with Vexim.
 
 Here is the list of currently available manuals:
-* [Courier](../Server-configuration:-Courier)
+* [Courier](../wiki/Server-configuration:-Courier)
 * [Cyrus](../Server-configuration:-Cyrus) (needs review)
 * [Dovecot v.1](../Server-configuration:-Dovecot-v.1)
 * [Dovecot v.2](../Server-configuration:-Dovecot-v2.x)
