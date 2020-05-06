@@ -2,7 +2,7 @@ This page contains a list of manuals explaining how to configure various daemons
 
 Here is the list of currently available manuals:
 * [Courier](../wiki/Server-configuration:-Courier)
-* [Cyrus](../Server-configuration:-Cyrus) (needs review)
+* [Cyrus](../wiki/Server-configuration:-Cyrus) (needs review)
 * [Dovecot v.1](../Server-configuration:-Dovecot-v.1)
 * [Dovecot v.2](../Server-configuration:-Dovecot-v2.x)
 * Exim ([still under `docs/`](../../tree/master/docs))
