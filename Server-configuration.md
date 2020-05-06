@@ -5,7 +5,7 @@ Here is the list of currently available manuals:
 * [Cyrus](../wiki/Server-configuration:-Cyrus) (needs review)
 * [Dovecot v.1](../wiki/Server-configuration:-Dovecot-v.1)
 * [Dovecot v.2](../wiki/Server-configuration:-Dovecot-v2.x)
-* Exim ([still under `docs/`](../../tree/master/docs))
+* Exim ([still under `docs/`](../tree/master/docs))
 * [Optional settings](../wiki/Optional-configurations)
 
 You are very welcome to improve these manuals or add new ones.
