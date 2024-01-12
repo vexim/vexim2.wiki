@@ -17,7 +17,7 @@ If you don't remember the version you installed, have a look into your database 
 * if you don't have the `blocklists`, `domainalias` and `domains` tables, and the conditions below apply, then your version is `vexim 1.5`
 * if you don't have the `groups` and `group_contents` tables, then your version is `vexim 2.0.1` (or `2.0`)
 * if your `domains` table has a `complexpass` column and your `users` table has `clear` and `on_complexpass` columns, but does not have a `spam_drop` column, you're using `vexim 2.2RC1`, `2.2` or `2.2.1`
-  * **special case**: if your `users` table has `movedelete` and `on_rewritesubject` columns, you're most likely using one of `2.2` versions with [Arne Schirmacher's patch](https://www.schirmacher.de/display/INFO/improved+Vexim+frontend+and+bug+fixes)
+  * **special case**: if your `users` table has `movedelete` and `on_rewritesubject` columns, you're most likely using one of `2.2` versions with [Arne Schirmacher's patch](https://web.archive.org/web/20201025215144/https://www.schirmacher.de/display/INFO/improved+Vexim+frontend+and+bug+fixes)
 * anything else is probably an interim checkout from version control. We hope that in this case you can figure out how to upgrade the version you are using yourself, but if not, feel free to ask for help on our [mailing list](https://groups.google.com/forum/#!forum/vexim).
 
 ## Update Process
@@ -31,7 +31,7 @@ The last script ([`vexim_2.2_to_2.3_mysql.sql`](https://github.com/vexim/vexim2/
 
 This script will also drop the `clear` field (where users' passwords are stored in clear text) from the database. If you believe this will cause you trouble, please contact us on the [mailing list](https://groups.google.com/forum/#!forum/vexim). Vexim has an option to store passwords in plain form (in which case their encrypted form is not stored), but we absolutely don't want to promote or endorse it.
 
-There have been several patches to add features to Vexim and/or remove bugs. If you are using [Arne Schirmacher's patch](https://www.schirmacher.de/display/INFO/improved+Vexim+frontend+and+bug+fixes), uncomment [these lines](https://github.com/vexim/vexim2/blob/master/setup/migrations/vexim_2.2_to_2.3_mysql.sql#L134-L136) at the end of `vexim_2.2_to_2.3_mysql.sql` in order to migrate Arne's custom functionality. For other patches, please consult the [mailing list](https://groups.google.com/forum/#!forum/vexim) as well.
+There have been several patches to add features to Vexim and/or remove bugs. If you are using [Arne Schirmacher's patch](https://web.archive.org/web/20201025215144/https://www.schirmacher.de/display/INFO/improved+Vexim+frontend+and+bug+fixes), uncomment [these lines](https://github.com/vexim/vexim2/blob/master/setup/migrations/vexim_2.2_to_2.3_mysql.sql#L134-L136) at the end of `vexim_2.2_to_2.3_mysql.sql` in order to migrate Arne's custom functionality. For other patches, please consult the [mailing list](https://groups.google.com/forum/#!forum/vexim) as well.
 
 To execute a script, run:
 ````
