@@ -1,4 +1,8 @@
-https://github.com/vexim/vexim2/issues/282
+* https://github.com/vexim/vexim2/issues/282
+* https://codeberg.org/mlmmj/mlmmj/releases/tag/RELEASE_1_4_0
+* https://codeberg.org/mlmmj/mlmmj/issues/3 and regarding the mailing list: https://marc.info/?l=mlmmj
+* https://codeberg.org/mlmmj/mlmmj/src/branch/master/contrib
+https://gitlab.com/runout/mlmmjapi
 
 # Config
 
