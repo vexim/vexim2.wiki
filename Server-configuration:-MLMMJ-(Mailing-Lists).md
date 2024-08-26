@@ -34,6 +34,8 @@ mlmmj_router:
   local_part_suffix_optional
   headers_remove = Delivered-To
   headers_add = Delivered-To: ${lc:$local_part_data}$local_part_suffix@lists.roland.at
+  headers_remove = Precedence
+  headers_add = Precedence: list
   transport = mlmmj_transport
 .endif
 ```
