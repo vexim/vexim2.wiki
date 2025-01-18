@@ -12,7 +12,7 @@ First and foremost, backup all data so that you can revert to your current setup
 ### Version of Exim
 Enter on command line: `exim4 --version`
 ### Version of Vexim
-If you don't remember the version you installed, have a look into your database (start this list from the top):
+If you don't know which Vexim version you have installed, have a look into your database and follow the list below from top to bottom to figure that out:
 * if your `users` table doesn't contain the `status` column, and all the conditions below apply, you are running `vexim 1.3` or earlier
 * if you don't have the `blocklists`, `domainalias` and `domains` tables, and the conditions below apply, then your version is `vexim 1.5`
 * if you don't have the `groups` and `group_contents` tables, then your version is `vexim 2.0.1` (or `2.0`)
