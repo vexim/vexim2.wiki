@@ -1,4 +1,4 @@
-This instruction will help you upgrade your existing Vexim installation to 2.3.
+This instruction will help you upgrade your existing Vexim installation to the latest version.
 
 We suggest that you read this manual before starting the upgrade, to be aware in advance of any potential pitfalls.
 
@@ -16,8 +16,9 @@ If you don't know which Vexim version you have installed, have a look into your 
 * if your `users` table doesn't contain the `status` column, and all the conditions below apply, you are running `vexim 1.3` or earlier
 * if you don't have the `blocklists`, `domainalias` and `domains` tables, and the conditions below apply, then your version is `vexim 1.5`
 * if you don't have the `groups` and `group_contents` tables, then your version is `vexim 2.0.1` (or `2.0`)
-* if your `domains` table has a `complexpass` column and your `users` table has `clear` and `on_complexpass` columns, but does not have a `spam_drop` column, you're using `vexim 2.2RC1`, `2.2` or `2.2.1`
+* if your `domains` table has a `complexpass` column and your `users` table has `clear` and `on_complexpass` columns, but does not have a `spam_drop` column, and all the conditions below apply, you're using `vexim 2.2RC1`, `2.2` or `2.2.1`
   * **special case**: if your `users` table has `movedelete` and `on_rewritesubject` columns, you're most likely using one of `2.2` versions with [Arne Schirmacher's patch](https://web.archive.org/web/20201025215144/https://www.schirmacher.de/display/INFO/improved+Vexim+frontend+and+bug+fixes)
+* if your (MySQL/MariaDB) tables are in any encoding other than `UTF8MB4`, you're using `vexim 2.3`
 * anything else is probably an interim checkout from version control. We hope that in this case you can figure out how to upgrade the version you are using yourself, but if not, feel free to ask for help on our [mailing list](https://groups.google.com/forum/#!forum/vexim).
 
 ## Update Process
@@ -27,7 +28,7 @@ First update your database:
 ### Database
 In the folder `setup/migrations/` you will find the migration scripts. You have to apply these sequentially, starting with the one upgrading your version to the next one and so on. For example, if you are currently running `vexim 1.3`, you have to apply the patch to migrate from `1.3` to `1.5`, then from `1.5` to `2.0.1`, and so on.
 
-The ([`vexim_2.2_to_2.3_mysql.sql`](https://github.com/vexim/vexim2/blob/master/setup/migrations/vexim_2.2_to_2.3_mysql.sql)) script will re-hash passwords for all users, which have `clear` and `crypt` fields in sync. By default, SHA-512 hashes will be used. If you want to use different hashes, open `vexim_2.2_to_2.3_mysql.sql` and define a [different salt prefix instead of `$6$`](https://github.com/vexim/vexim2/blob/master/setup/migrations/vexim_2.2_to_2.3_mysql.sql#L12). If you don't want password re-hashing to happen, just comment out this definition. If you have doubts, it is probably best to ask on our [mailing list](https://groups.google.com/forum/#!forum/vexim).
+The [`vexim_2.2_to_2.3_mysql.sql`](https://github.com/vexim/vexim2/blob/master/setup/migrations/vexim_2.2_to_2.3_mysql.sql) script will re-hash passwords for all users, which have `clear` and `crypt` fields in sync. By default, SHA-512 hashes will be used. If you want to use different hashes, open `vexim_2.2_to_2.3_mysql.sql` and define a [different salt prefix instead of `$6$`](https://github.com/vexim/vexim2/blob/master/setup/migrations/vexim_2.2_to_2.3_mysql.sql#L12). If you don't want password re-hashing to happen, just comment out this definition. If you have doubts, it is probably best to ask on our [mailing list](https://groups.google.com/forum/#!forum/vexim).
 
 This script will also drop the `clear` field (where users' passwords are stored in clear text) from the database. If you believe this will cause you trouble, please contact us on the [mailing list](https://groups.google.com/forum/#!forum/vexim). Vexim has an option to store passwords in plain form (in which case their encrypted form is not stored), but we absolutely don't want to promote or endorse it.
 
@@ -64,13 +65,13 @@ You can verify your SSL settings with the help of some external services, e.g. h
 ### Vexim
 Copy the new vexim files from `vexim/` to your web-root, e.g. `/var/www/`.
 
-The configuration file format has changed, so backup the old one:
+With the release of Vexim 2.3 in 2016, the configuration file format has changed. If you're updating from an older version, first backup the old configuration file:
 `mv vexim/config/variables.php vexim/config/variables.php.old`
-copy the new one:
+then copy the new one:
 `cp vexim/config/variables.php.example vexim/config/variables.php`
-edit `vexim/config/variables.php` and add the correct database credentials (and other settings from your original file).
+then edit `vexim/config/variables.php` and add the correct database credentials (and other settings from your original file).
 
-Please note that the format for `$dsn` has changed in `vexim 2.3` since we are now using PDO instead of PEAR-DB. You should **NOT** copy this variable from your old file.
+Please note that the format for `$dsn` has changed as well, since we switched from PEAR-DB to PDO. Just copying the variable from your old file will **NOT** work, you have to adapt it.
 
 Some features have been turned off by default but could be interesting for you. Have a look on some [Optional Configuration](../Optional-configurations) settings.
 
