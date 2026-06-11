@@ -56,7 +56,7 @@ In fact, setting Dovecot up to work with Vexim is rather trivial. You have to ch
       FROM `users` \
       WHERE \
         `username` = '%u' \
-        AND `type` IN ('local', 'piped')
+        AND `type` = 'local'
 
     user_query = \
       SELECT \
@@ -68,7 +68,7 @@ In fact, setting Dovecot up to work with Vexim is rather trivial. You have to ch
       FROM `users` \
       WHERE \
         `username` = '%u' \
-        AND `type` IN ('local', 'piped')
+        AND `type` = 'local'
 
     iterate_query = \
       SELECT \
@@ -76,7 +76,7 @@ In fact, setting Dovecot up to work with Vexim is rather trivial. You have to ch
           `d`.`domain` \
         FROM `users` AS `u` \
           JOIN `domains` AS `d` ON `d`.`domain_id` = `u`.`domain_id` \
-        WHERE `u`.`type` IN ('local', 'piped')
+        WHERE `u`.`type` = 'local'
     ```
     Another example, which disallows serving (or otherwise acting upon) users that are disabled or are members of a disabled domain:
     ```
@@ -95,7 +95,7 @@ In fact, setting Dovecot up to work with Vexim is rather trivial. You have to ch
         `u`.`username` = '%u' \
         AND `u`.`enabled` = 1 \
         AND `d`.`enabled` = 1 \
-        AND `u`.`type` IN ('local', 'piped')
+        AND `u`.`type` = 'local'
 
     user_query = \
       SELECT \
@@ -110,7 +110,7 @@ In fact, setting Dovecot up to work with Vexim is rather trivial. You have to ch
         `u`.`username` = '%u' \
         AND `u`.`enabled` = 1 \
         AND `d`.`enabled` = 1 \
-        AND `u`.`type` IN ('local', 'piped')
+        AND `u`.`type` = 'local'
 
     iterate_query = \
       SELECT \
@@ -121,7 +121,7 @@ In fact, setting Dovecot up to work with Vexim is rather trivial. You have to ch
         WHERE \
           `u`.`enabled` = 1 \
           AND `d`.`enabled` = 1 \
-          AND `u`.`type` IN ('local', 'piped')
+          AND `u`.`type` = 'local'
     ```
     Dovecot expects the `SELECT` to return a set of columns with particular names, hence usage of the `AS` keyword above.
     * `password_query` returns all fields that are necessary.
