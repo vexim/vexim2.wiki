@@ -2,7 +2,7 @@
 
 Note: **this manual is for Dovecot v.2**. If you are using Dovecot v.1, you should refer to [the other manual](./Server-configuration:-Dovecot-v.1) instead.
 
-If SIEVE filters should be used it is necessary to feed the mails directly from Exim to dovecot. This can be accomplished by a LTMP transport (see PR #247) or piping but piping should not be used anymore in this case as the sql queries in this writeup do not accept 'piped' user accounts.
+If SIEVE filters should be used it is necessary to feed the mails directly from Exim to dovecot. This can be accomplished by a LTMP transport [PR #247](https://github.com/vexim/vexim2/pull/247) or piping but piping should not be used anymore in this case as the sql queries in this writeup do not accept 'piped' user accounts.
 
 In fact, setting Dovecot up to work with Vexim is rather trivial. You have to change the following things in Dovecot configuration files. _If you are using Debian or Ubuntu, your Dovecot configuration resides in `/etc/dovecot/`._ The files are documented rather extensively, so we won't go through everything here. Here are the things for you to take care of:
 
