@@ -132,20 +132,25 @@ If SIEVE filters should be used it is necessary to feed the mails directly from 
           AND `d`.`enabled` = 1 \
           AND `u`.`type` = 'local'
     ```
-    Dovecot expects the `SELECT` to return a set of columns with particular names, hence usage of the `AS` keyword above.
-    * `password_query` returns all fields that are necessary.
-    * `user_query` will be used if you don't enable `prefetch` user database and/or if you use Dovecot LDA to deliver e-mails. Either way, even if that query won't be used, there is no harm in having it defined.
-    * `iterate_query` will be used by doveadm when iterating over multiple accounts.
+
+Dovecot expects the `SELECT` to return a set of columns with particular names, hence usage of the `AS` keyword above.
+
+  * `password_query` returns all fields that are necessary.
+  * `user_query` will be used if you don't enable `prefetch` user database and/or if you use Dovecot LDA to deliver e-mails. Either way, even if that query won't be used, there is no harm in having it defined.
+  * `iterate_query` will be used by doveadm when iterating over multiple accounts.
 
 # Quota support
 
-To configure proper user quota support and reporting for IMAP, there are a few more adjustments to make:
+To configure proper user quota support and reporting for IMAP
+
   * in `conf.d/10-mail.conf` enable quota plugin:
+
       ```
       mail_plugins = $mail_plugins quota
       ```
 
   * do the same in `conf.d/20-imap.conf`:
+
       ```
       protocol imap {
         mail_plugins = $mail_plugins imap_quota
@@ -153,19 +158,22 @@ To configure proper user quota support and reporting for IMAP, there are a few m
       ```
 
   * in `conf.d/90-quota.conf` enable at least one quota backend:
+
       ```
       plugin {
         quota = maildir:User quota
       }
       ```
-
 After applying all configuration and restarting Dovecot, you can test your quota configuration by running the following command from your root shell:
+
 ```
 doveadm quota get -A
+
 ```
+
 If configuration is correct, you should see two lines of output per virtual user (one for `STORAGE` and one for `MESSAGE` quotas):
+
 ```
-# doveadm quota get -A
 Username                 Quota name Type    Value Limit      %
 postmaster@example.org   User quota STORAGE     9     -      0
 postmaster@example.org   User quota MESSAGE     9     -      0
@@ -174,6 +182,25 @@ otheruser@example.org    User quota MESSAGE     5     -      0
 ```
 
 For the reference`STORAGE` values are reported in KiB ([Kibibytes](https://en.wikipedia.org/wiki/Kibibyte)).
+
+# LMTP transport
+
+  * add a to the master config `11-master-override.conf`:
+
+```
+service lmtp {
+  user = vmail
+}
+```
+
+  * create a configfile `conf.d/21-lmtp-override.conf`:
+
+```
+protocol lmtp {
+  # Space separated list of plugins to load (default is global mail_plugins).
+  mail_plugins = $mail_plugins sieve
+ }
+```
 
 # SSL/TLS encryption
 
@@ -198,4 +225,5 @@ ssl_dh_parameters_length = 2048
 # ssl_options = no_compression
 ````
 
+# Finishing
 Once you have applied all the changes above, you should restart Dovecot and start testing your setup. It should already work!
