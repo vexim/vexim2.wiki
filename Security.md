@@ -15,3 +15,18 @@ In short:
 There was a discussion about passwords for users who should not be able to login. https://github.com/vexim/vexim2/pull/303
 
 It might be unsafe for some software to use NULL-values or empty passwords or hashes. If this is used in a setup by intention the admin of this is responsible to do it in a safe way.
+
+# Piping to commands
+
+**Piping emails to commands is a big security issue!**
+
+We have a discussion about 'piping' users in [PR #300](https://github.com/vexim/vexim2/pull/300) if you are interested in the details.
+It's very likely that this user type will be removed from Vexim completely.
+
+## Other approaches to inject emails into other software
+
+**Fetchmail** should be easily usable with any software. Eg RT Request Tracker https://rt-wiki.bestpractical.com/wiki/ManualEmailConfig
+
+**Redmine** brings a configuration option to fetch emails from IMAP. https://www.redmine.org/projects/redmine/wiki/RedmineReceivingEmails
+
+**Dovecot** Use the LMTP transport instead.
