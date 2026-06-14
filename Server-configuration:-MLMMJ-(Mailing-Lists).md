@@ -66,3 +66,7 @@ On a system **without** systemd:
 ```
 0 */2 * * * root /usr/bin/test -x /usr/bin/mlmmj-maintd && find /var/spool/mlmmj -mindepth 1 -maxdepth 1 -type d -exec /usr/bin/mlmmj-maintd -F -d {} \;
 ```
+
+# API for MLMMJ
+
+A small API (python) with server and client to manage MLMMJ. Eg to feed it automatically from a database: [mlmmjapi on gitlab](https://gitlab.com/runout/mlmmjapi)
