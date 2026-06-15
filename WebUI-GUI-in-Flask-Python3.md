@@ -86,7 +86,6 @@ Review, edit and copy these files to `/etc/nginx/sites-available` and `/etc/uwsg
   - Realname
   - Username
   - Loclpart
-  - Piped
   - Forwarded
   - Siteadmin
   - Postmaster
