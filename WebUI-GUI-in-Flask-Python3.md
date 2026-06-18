@@ -120,9 +120,21 @@ Review, edit and copy these files to `/etc/nginx/sites-available` and `/etc/uwsg
 - Instructions for integration in PHP websites
 
 # Needed changes
-- Add role field to `user` table
+
+- Add comment fields to `users` tables
+- Add role field to `users` table
+- Add comment fields to `domains` table
+- Add out_ip fields to `domains` table
+- Add host_smtp fields to `domains` table
+- Add host_imap fields to `domains` table
+- Add host_pop fields to `domains` table
+- Add relayto fields to `domains` table
+- Add quotasmax fields to `domains` table
+- Add pwd_charallowed fields to `domains` table
+- Add pwd_lengthmin fields to `domains` table
+- Add pwd_rules fields to `domains` table
+- Add domainalias_id field to `domainalias`
 - Add enabled field to `domainalias` table
-- Add comment fields for domains and users
 
 # Screenshots
 ## Domainlist
