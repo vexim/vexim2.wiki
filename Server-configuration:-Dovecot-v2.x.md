@@ -48,78 +48,40 @@ If SIEVE filters should be used it is necessary to feed the mails directly from 
       driver = prefetch
     }
     ```
-* Now, the passdb has to be configured properly. Edit the `dovecot-sql.conf.ext` file as follows (make sure to adjust the `connect` line to reflect your actual setup though):
+* Now, the passdb has to be configured properly. Edit the `dovecot-sql.conf.ext` file as follows (make sure to adjust the `connect` line to reflect your actual setup though). The fields `proxy_maybe`, `relayto`, `host_imap` are specific to veximpy and can be removed.
     ```
     driver = mysql
     connect = host=/var/run/mysqld/mysqld.sock dbname=vexim user=vexim password=CHANGE
     default_pass_scheme = CRYPT
     password_query = \
-      SELECT \
-        `username` AS `user`, \
-        `crypt` AS `password`, \
-        `pop` AS `userdb_home`, \
-        `uid` AS `userdb_uid`, \
-        `gid` AS `userdb_gid`, \
-        CONCAT('maildir:', `smtp`) AS `userdb_mail`, \
-        CONCAT('*:bytes=', `quota`, 'M') AS `userdb_quota_rule` \
-      FROM `users` \
-      WHERE \
-        `username` = '%u' \
-        AND `type` = 'local'
-
-    user_query = \
-      SELECT \
-        `pop` AS `home`, \
-        `uid`, \
-        `gid`, \
-        CONCAT('maildir:', `smtp`) AS `mail`, \
-        CONCAT('*:bytes=', `quota`, 'M') AS `quota_rule` \
-      FROM `users` \
-      WHERE \
-        `username` = '%u' \
-        AND `type` = 'local'
-
-    iterate_query = \
-      SELECT \
-          `u`.`username` AS `user`, \
-          `d`.`domain` \
+      SELECT CONCAT(`u`.`localpart`, '@', `d`.`domain`) AS `user`, `u`.`crypt` AS `password`, \
+            CONCAT(`d`.`maildir`, '/', `u`.`localpart`) AS `userdb_home`, \
+            `u`.`uid` AS `userdb_uid`, `u`.`gid` AS `userdb_gid`, \
+            CONCAT('*:bytes=', `u`.`quota`, 'M') AS `userdb_quota_rule`, 'any-cert' AS `starttls`, \
+            IF(`d`.`host_imap` != 'mail1' AND `d`.`relayto` NOT IN   ('localhost', '127.0.0.1'), 'Y', 'N') AS `proxy_maybe`, \
+            IF(`d`.`host_imap` != 'mail1' AND `d`.`relayto` NOT IN   ('localhost', '127.0.0.1'), `d`.`relayto`, '127.0.0.1') AS `host` \
         FROM `users` AS `u` \
-          JOIN `domains` AS `d` ON `d`.`domain_id` = `u`.`domain_id` \
-        WHERE `u`.`type` = 'local'
-    ```
-    Another example, which disallows serving (or otherwise acting upon) users that are disabled or are members of a disabled domain:
-    ```
-    password_query = \
-      SELECT \
-        `u`.`username` AS `user`, \
-        `u`.`crypt` AS `password`, \
-        CONCAT(`d`.`maildir`, '/', `u`.`localpart`) AS `userdb_home`, \
-        `u`.`uid` AS `userdb_uid`, \
-        `u`.`gid` AS `userdb_gid`, \
-        CONCAT('maildir:', `d`.`maildir`, '/', `u`.`localpart`, '/Maildir') AS `userdb_mail`, \
-        CONCAT('*:bytes=', `u`.`quota`, 'M') AS `userdb_quota_rule` \
-      FROM `users` AS `u` \
         JOIN `domains` AS `d` ON `d`.`domain_id` = `u`.`domain_id` \
-      WHERE \
-        `u`.`username` = '%u' \
-        AND `u`.`enabled` = 1 \
-        AND `d`.`enabled` = 1 \
-        AND `u`.`type` = 'local'
+        WHERE `u`.`localpart` = '%n' \
+            AND `d`.`domain` = '%d' \
+            AND `u`.`enabled` = 1 AND `d`.`enabled` = 1 \
+            AND `d`.`host_imap` IN ('mail1', 'mail') \
+            AND `u`.`type` = 'local'
 
     user_query = \
-      SELECT \
-        CONCAT(`d`.`maildir`, '/', `u`.`localpart`) AS `home`, \
-        `u`.`uid`, \
-        `u`.`gid`, \
-        CONCAT('maildir:', `d`.`maildir`, '/', `u`.`localpart`, '/Maildir') AS `mail`, \
-        CONCAT('*:bytes=', `u`.`quota`, 'M') AS `quota_rule` \
-      FROM `users` AS `u` \
+      SELECT CONCAT(`u`.`localpart`, '@', `d`.`domain`) AS `user`, `u`.`crypt` AS `password`, \
+            CONCAT(`d`.`maildir`, '/', `u`.`localpart`) AS `home`, \
+            `u`.`uid` AS `uid`, `u`.`gid` AS `gid`, \
+            CONCAT('*:bytes=', `u`.`quota`, 'M') AS `quota_rule`, \
+            IF(`d`.`host_imap` != 'mail1' AND `d`.`relayto` NOT IN   ('localhost', '127.0.0.1'), 'Y', 'N') AS `proxy_maybe`, \
+            IF(`d`.`host_imap` != 'mail1' AND `d`.`relayto` NOT IN   ('localhost', '127.0.0.1'), `d`.`relayto`, '127.0.0.1') AS `host` \
+        FROM `users` AS `u` \
         JOIN `domains` AS `d` ON `d`.`domain_id` = `u`.`domain_id` \
-      WHERE \
-        `u`.`username` = '%u' \
-        AND `u`.`enabled` = 1 \
-        AND `d`.`enabled` = 1 \
-        AND `u`.`type` = 'local'
+        WHERE `u`.`localpart` = '%n' \
+            AND `d`.`domain` = '%d' \
+            AND `u`.`enabled` = 1 AND `d`.`enabled` = 1 \
+            AND `d`.`host_imap` IN ('mail1', 'mail') \
+            AND `u`.`type` = 'local'
 
     iterate_query = \
       SELECT \
